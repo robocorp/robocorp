@@ -1,5 +1,8 @@
 # Control Room connection settings
 
+For workspace credentials and local setup, see
+[Local development and authentication](02-local-development.md).
+
 The library talks to the Control Room asset storage API over HTTPS. The
 defaults suit most robots, and the environment variables below change them when
 needed. The timeout and idle limit are read once, when the library is imported,
