@@ -307,10 +307,12 @@ export function extractDataFromImg(html: string): string | undefined {
   if (html.startsWith('<img ')) {
     const srcIndex = html.indexOf('src');
     if (srcIndex > 0) {
-      const re = new RegExp('.*src\\s*=\\s*"(.*)".*');
+      // The value is matched up to its closing quote only, so that the
+      // expression has a single way to match and runs in linear time.
+      const re = /\ssrc\s*=\s*"([^"]*)"/;
       const result = re.exec(html);
-      if (result !== undefined) {
-        const dataSrc = result?.at(1);
+      if (result !== null) {
+        const dataSrc = result.at(1);
         if (dataSrc && dataSrc.startsWith('data:')) {
           // Ok, we're dealing with an image.
           return dataSrc;
