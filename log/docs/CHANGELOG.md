@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Rebuild the log viewer with `dompurify` 3.5.1 (fixes CVE-2026-144292 and CVE-2026-140391,
+  template expressions that reassemble after sanitizing with `SAFE_FOR_TEMPLATES`; the viewer
+  does not use that option).
+- Fix a slow regular expression in the log viewer: a log message that starts with `<img ` and
+  repeats `src` many times could freeze `log.html` for seconds while it looked for the image
+  data. An image whose `src` is followed by other attributes is now shown as an image too.
+- Refresh the viewer's build tooling: `vite` 6.4.6 (CVE-2026-140097), `cross-spawn` 7.1.2 and
+  6.0.10 (CVE-2026-137197, CVE-2026-137198, CVE-2026-137199), `minimatch` 11.0.19
+  (CVE-2026-140006, CVE-2026-140008) and `semver` 6.3.2 (CVE-2026-137201). These are
+  build-time only and do not end up in the generated `log.html`.
+
 ## 3.1.7 - 2026-11-01
 
 - Rebuild the log viewer with `vite` 6.4.5 (fixes CVE-2026-118662, `server.fs.deny` bypassed
