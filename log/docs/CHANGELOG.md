@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 3.1.8 - 2026-12-21
+
 - Rebuild the log viewer with `dompurify` 3.5.1 (fixes CVE-2026-144292 and CVE-2026-140391,
   template expressions that reassemble after sanitizing with `SAFE_FOR_TEMPLATES`; the viewer
   does not use that option).
