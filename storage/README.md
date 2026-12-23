@@ -15,6 +15,7 @@ def store_email():
 
 ## Guides
 
+- [Local development and authentication](https://github.com/robocorp/robocorp/blob/master/storage/docs/guides/02-local-development.md)
 - [Handling different asset types](https://github.com/robocorp/robocorp/blob/master/storage/docs/guides/00-asset-types.md)
 - [Control Room connection settings](https://github.com/robocorp/robocorp/blob/master/storage/docs/guides/01-control-room-connection.md)
 
