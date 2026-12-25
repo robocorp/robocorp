@@ -417,6 +417,14 @@ def test_keyword_table_tail(library, table):
     assert tail[-1] == table[-1]
 
 
+@pytest.mark.parametrize("count", [0, -1])
+def test_keyword_table_head_tail_nonpositive_count(library, table, count):
+    assert len(library.table_head(table, count=count)) == 0
+    assert len(library.table_tail(table, count=count)) == 0
+    assert library.table_head(table, count=count, as_list=True) == []
+    assert library.table_tail(table, count=count, as_list=True) == []
+
+
 def test_keyword_get_table_cell(library, table):
     assert library.get_table_cell(table, 0, 0) == 1
     assert library.get_table_cell(table, 2, 3) == 4
