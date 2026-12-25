@@ -501,12 +501,15 @@ class Table:
 
     def head(self, rows, as_list=False):
         """Return first n rows of table."""
-        indexes = self.index[: int(rows)]
+        rows = int(rows)
+        indexes = self.index[:rows] if rows > 0 else []
         return self.get_table(indexes, as_list=as_list)
 
     def tail(self, rows, as_list=False):
         """Return last n rows of table."""
-        indexes = self.index[-int(rows) :]
+        rows = int(rows)
+        # index[-0:] would return every row, so guard non-positive counts.
+        indexes = self.index[-rows:] if rows > 0 else []
         return self.get_table(indexes, as_list=as_list)
 
     def get(self, indexes=None, columns=None, as_list=False):
