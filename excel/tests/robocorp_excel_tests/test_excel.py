@@ -318,6 +318,16 @@ def test_find_empty_row(workbook):
     assert row == 11
 
 
+@pytest.mark.parametrize("value", [0, False])
+def test_find_empty_row_after_falsy_value_in_xls(value):
+    sheet = create_workbook(fmt="xls").worksheet(0)
+    sheet.set_cell_value(1, "A", "Quantity")
+    sheet.set_cell_value(2, "B", value)
+    sheet.set_cell_value(3, "B", "")
+
+    assert sheet.find_empty_row() == 3
+
+
 def test_get_worksheet_value(workbook):
     worksheet_second = workbook.worksheet("Second")
     assert worksheet_second.get_cell_value(5, "A") == 4

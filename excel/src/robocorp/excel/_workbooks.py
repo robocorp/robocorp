@@ -710,7 +710,7 @@ class XlsWorkbook(BaseWorkbook):
         sheet = self._book.sheet_by_name(name)
 
         for row in reversed(range(sheet.nrows)):
-            if any(cell.value for cell in sheet.row(row)):
+            if any(cell.value != "" for cell in sheet.row(row)):
                 # Convert to 1-based indexing and
                 # return first empty row
                 return row + 2
